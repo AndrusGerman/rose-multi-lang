@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#09050b">
+  <title>Te amo</title>
+  <link rel="icon" href="/rose.svg">
+</head>
+<body>
+  <main data-gift="">
+    <canvas id="stars" aria-hidden="true"></canvas>
+    <canvas id="rose" tabindex="0" aria-label="Rosa en tres dimensiones. Gira con las flechas, acerca con + y aleja con −. Usa Inicio para volver a la vista original."></canvas>
+    <header>
+      <img class="brand" src="/rose.svg" alt="">
+      <div class="actions">
+        <button id="edit" class="primary" data-icon="pen" aria-label="Personalizar"></button>
+        <button id="expand" class="glass" data-icon="expand" aria-label="Pantalla completa"></button>
+      </div>
+    </header>
+    <section class="dedication">
+      <h1><span id="love">Te amo</span><i id="recipient" dir="auto"></i></h1>
+      <div class="ornament"><span data-icon="heart"></span></div>
+      <button id="languages" aria-label="Ver frases por idioma"><span id="total"></span> frases <b>·</b> <span id="count"></span> idiomas <i data-icon="chevron"></i></button>
+    </section>
+    <div class="zoom glass" aria-label="Controles de vista">
+      <button id="plus" aria-label="Acercar" data-icon="plus"></button>
+      <button id="minus" aria-label="Alejar" data-icon="minus"></button>
+      <span class="rule"></span>
+      <button id="reset" aria-label="Restablecer vista" data-icon="focus"></button>
+    </div>
+    <div class="player glass">
+      <button id="replay" aria-label="Repetir animación (R)" aria-keyshortcuts="R" data-icon="replay"></button>
+      <button id="play" class="primary" aria-label="Pausar animación" data-icon="pause"></button>
+      <input type="range" min="0" max="8000" value="0" id="time" aria-label="Progreso de la floración">
+      <output for="time" id="seconds">0:00</output>
+      <span class="rule"></span>
+      <button id="orbit" aria-label="Giro automático" aria-pressed="false" data-icon="orbit"></button>
+    </div>
+    <div class="hint"><span data-icon="mouse"></span><span id="tips">Arrastra para girar<br>Usa la rueda para acercar</span></div>
+    <button id="hide" class="glass" aria-label="Ocultar controles" data-icon="eye"></button>
+    <p id="error" hidden>Para explorar la rosa, activa la aceleración gráfica y vuelve a abrir esta página en un navegador con WebGL 2.</p>
+  </main>
+  <dialog id="custom">
+    <form id="settings">
+      <button type="button" class="close" data-icon="close" aria-label="Cerrar"></button>
+      <h2>Personaliza tu rosa</h2>
+      <label for="name">Nombre (opcional)</label>
+      <input id="name" type="text" maxlength="24" placeholder="Sin nombre" dir="auto" autocomplete="off">
+      <fieldset>
+        <legend>Mensaje</legend>
+        <div class="choices">
+          <label><input type="radio" name="mode" value="love">Te amo</label>
+          <label><input type="radio" name="mode" value="adore">Te adoro</label>
+          <label><input type="radio" name="mode" value="both">Ambos</label>
+        </div>
+      </fieldset>
+      <div class="examples" id="examples"></div>
+      <button class="primary submit" data-icon="heart">Crear mi rosa</button>
+      <button id="download" type="button" data-icon="download">Descargar rosa interactiva</button>
+      <span id="notice" role="status"></span>
+    </form>
+  </dialog>
+  <dialog id="library">
+    <button class="close" data-icon="close" aria-label="Cerrar"></button>
+    <h2>Frases de la rosa</h2>
+    <input type="search" placeholder="Buscar idioma o frase" id="filter" aria-label="Buscar idioma o frase">
+    <div id="list"></div>
+  </dialog>
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>

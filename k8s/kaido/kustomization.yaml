@@ -1,0 +1,18 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+namespace: andrusdiaz
+resources:
+  - serviceaccount.yaml
+  - deployment.yaml
+  - service.yaml
+configMapGenerator:
+  - name: rose-multi-lang-site
+    files:
+      - Rosa-Eterna.html=site/Rosa-Eterna.html
+  - name: rose-multi-lang-nginx
+    files:
+      - default.conf=nginx.conf
+generatorOptions:
+  labels:
+    app.kubernetes.io/name: rose-multi-lang
+    app.kubernetes.io/part-of: andrusdiaz
